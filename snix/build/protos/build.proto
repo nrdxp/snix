@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright © 2022 The Tvix Authors
+// Copyright © 2025 The Snix Project
 
 syntax = "proto3";
 
-package tvix.build.v1;
+package snix.build.v1;
 
-import "tvix/castore/protos/castore.proto";
+import "snix/castore/protos/castore.proto";
 
-option go_package = "code.tvl.fyi/tvix/build-go;buildv1";
+option go_package = "snix.dev/build/proto;buildv1";
 
 // A BuildRequest describes the request of something to be run on the builder.
 // It is distinct from an actual [Build] that has already happened, or might be
@@ -31,7 +32,7 @@ option go_package = "code.tvl.fyi/tvix/build-go;buildv1";
 //    to either the input's deriver (and needs to build it) or else a trusted
 //    source for the built input.
 //    to upload input-addressed paths, requiring the trusted users concept.
-//  - tvix-build records a list of tvix.castore.v1.Node as inputs.
+//  - snix-build records a list of snix.castore.v1.Node as inputs.
 //    These map from the store path base name to their contents, relieving the
 //    builder from having to "trust" any input-addressed paths, contrary to Nix.
 //
@@ -50,7 +51,7 @@ message BuildRequest {
   // As all references are content-addressed, no additional signatures are
   // needed to substitute / make these available in the build environment.
   // Inputs MUST be sorted by their names.
-  repeated tvix.castore.v1.Node inputs = 1;
+  repeated snix.castore.v1.Node inputs = 1;
 
   // The command (and its args) executed as the build script.
   // In the case of a Nix derivation, this is usually
@@ -160,7 +161,7 @@ message Build {
 
   // The outputs that were produced after successfully building.
   // They are sorted by their names.
-  repeated tvix.castore.v1.Node outputs = 2;
+  repeated snix.castore.v1.Node outputs = 2;
 
   message OutputNeedles {
     // The numbers are indexing into `refscan_needles` originally specified in the BuildRequest.

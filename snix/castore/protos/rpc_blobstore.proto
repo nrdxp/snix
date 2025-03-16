@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright © 2022 The Tvix Authors
+// Copyright © 2025 The Snix Project
 syntax = "proto3";
 
-package tvix.castore.v1;
+package snix.castore.v1;
 
-option go_package = "code.tvl.fyi/tvix/castore-go;castorev1";
+option go_package = "snix.dev/castore/proto;castorev1";
 
 // BlobService allows reading (or uploading) content-addressed blobs of data.
 // BLAKE3 is used as a hashing function for the data. Uploading a blob will

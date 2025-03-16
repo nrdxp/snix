@@ -1,11 +1,12 @@
 // SPDX-FileCopyrightText: edef <edef@unfathomable.blue>
 // SPDX-License-Identifier: OSL-3.0 OR MIT OR Apache-2.0
+// Copyright © 2025 The Snix Project
 
 syntax = "proto3";
 
-package tvix.castore.v1;
+package snix.castore.v1;
 
-option go_package = "code.tvl.fyi/tvix/castore-go;castorev1";
+option go_package = "snix.dev/castore/proto;castorev1";
 
 // A Directory can contain Directory, File or Symlink nodes.
 // Each of these nodes have a name attribute, which is the basename in that

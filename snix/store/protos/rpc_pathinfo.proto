@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: MIT
 // Copyright © 2022 The Tvix Authors
+// Copyright © 2025 The Snix Project
 syntax = "proto3";
 
-package tvix.store.v1;
+package snix.store.v1;
 
-import "tvix/castore/protos/castore.proto";
-import "tvix/store/protos/pathinfo.proto";
+import "snix/castore/protos/castore.proto";
+import "snix/store/protos/pathinfo.proto";
 
-option go_package = "code.tvl.fyi/tvix/store-go;storev1";
+option go_package = "snix.dev/store/proto;storev1";
 
 service PathInfoService {
   // Return a PathInfo message matching the criteria specified in the
@@ -40,7 +41,7 @@ service PathInfoService {
   //
   // It can also be used to calculate arbitrary NAR hashes of output paths, in
   // case a legacy Nix Binary Cache frontend is provided.
-  rpc CalculateNAR(tvix.castore.v1.Node) returns (CalculateNARResponse);
+  rpc CalculateNAR(snix.castore.v1.Node) returns (CalculateNARResponse);
 
   // Return a stream of PathInfo messages matching the criteria specified in
   // ListPathInfoRequest.
