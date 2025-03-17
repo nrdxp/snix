@@ -66,6 +66,7 @@ fuse-backend-rs = "0.12.0"
 futures = "0.3.30"
 genawaiter = { version = "0.99.1", default-features = false }
 hashbrown = "0.15.4"
+gix = "0.67.0"
 hex-literal = "0.4.1"
 http = "1.1.0"
 hyper-util = "0.1.7"

@@ -15,19 +15,11 @@ bstr.workspace = true
 bytes.workspace = true
 data-encoding.workspace = true
 futures.workspace = true
-nix-compat = { path = "../nix-compat", features = ["flakeref"] }
 pin-project.workspace = true
-reqwest = { workspace = true, features = ["rustls-tls-native-roots"] }
-snix-build = { path = "../build", default-features = false, features = [] }
-snix-eval = { path = "../eval" }
-snix-castore = { path = "../castore" }
-snix-store = { path = "../store", default-features = false, features = [] }
-snix-tracing = { path = "../tracing" }
 tracing.workspace = true
 tracing-indicatif.workspace = true
 tokio.workspace = true
 tokio-tar.workspace = true
-tokio-util = { workspace = true, features = ["io", "io-util", "compat"] }
 thiserror.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -37,6 +29,15 @@ md-5.workspace = true
 url.workspace = true
 walkdir.workspace = true
 clap.workspace = true
+chrono = "0.4.35"
+nix-compat = { path = "../nix-compat", features = ["flakeref"] }
+reqwest = { workspace = true, features = ["rustls-tls-native-roots"] }
+snix-build = { path = "../build", default-features = false, features = [] }
+snix-eval = { path = "../eval" }
+snix-castore = { path = "../castore" }
+snix-store = { path = "../store", default-features = false, features = [] }
+snix-tracing = { path = "../tracing" }
+tokio-util = { workspace = true, features = ["io", "io-util", "compat"] }
 
 [dev-dependencies]
 criterion = { workspace = true, features = ["html_reports"] }
