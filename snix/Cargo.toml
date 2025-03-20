@@ -66,7 +66,10 @@ fuse-backend-rs = "0.12.0"
 futures = "0.3.30"
 genawaiter = { version = "0.99.1", default-features = false }
 hashbrown = "0.15.4"
-gix = "0.67.0"
+gix = "0.70.0"
+gix-transport = { version = "0.45.0", features = ["blocking-client"] }
+gix-protocol = "0.45.0"
+gix-url = "0.29.0"
 hex-literal = "0.4.1"
 http = "1.1.0"
 hyper-util = "0.1.7"

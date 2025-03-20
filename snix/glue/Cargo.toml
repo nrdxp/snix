@@ -15,6 +15,13 @@ bstr.workspace = true
 bytes.workspace = true
 data-encoding.workspace = true
 futures.workspace = true
+gix.workspace = true
+gix-url.workspace = true
+gix-transport = { workspace = true, features = [
+    "blocking-client",
+    "http-client",
+] }
+gix-protocol = { workspace = true, features = ["blocking-client"] }
 pin-project.workspace = true
 tracing.workspace = true
 tracing-indicatif.workspace = true
@@ -26,6 +33,7 @@ serde_json.workspace = true
 sha2.workspace = true
 sha1.workspace = true
 md-5.workspace = true
+tempfile.workspace = true
 url.workspace = true
 walkdir.workspace = true
 clap.workspace = true
