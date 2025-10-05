@@ -58,6 +58,9 @@ pub enum FetcherError {
     #[error(transparent)]
     Git(#[from] snix_castore::import::IngestionError<import::git::Error>),
 
+    #[error(transparent)]
+    Middleware(#[from] reqwest_middleware::Error),
+
     #[error("Error calculating store path for fetcher output: {0}")]
     StorePath(#[from] BuildStorePathError),
 }

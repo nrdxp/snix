@@ -40,6 +40,8 @@ clap.workspace = true
 chrono = "0.4.35"
 nix-compat = { path = "../nix-compat", features = ["flakeref"] }
 reqwest = { workspace = true, features = ["rustls-tls-native-roots"] }
+reqwest-middleware.workspace = true
+http-cache-reqwest.workspace = true
 snix-build = { path = "../build", default-features = false, features = [] }
 snix-eval = { path = "../eval" }
 snix-castore = { path = "../castore" }

@@ -91,6 +91,7 @@ impl SnixStoreIO {
                 path_info_service,
                 nar_calculation_service,
                 hashed_mirrors,
+                None,
             ),
             known_paths: Default::default(),
         }

@@ -1,5 +1,5 @@
-use data_encoding::HEXLOWER;
 use bstr::BString;
+use data_encoding::HEXLOWER;
 use futures::TryStreamExt;
 use md5::{Md5, digest::DynDigest};
 use nix_compat::{
@@ -213,7 +213,7 @@ impl Fetch {
 /// Knows how to fetch a given [Fetch].
 #[derive(Clone)]
 pub struct Fetcher<BS, DS, PS, NS> {
-    http_client: reqwest::Client,
+    http_client: ClientWithMiddleware,
     blob_service: BS,
     directory_service: DS,
     path_info_service: PS,
@@ -221,19 +221,39 @@ pub struct Fetcher<BS, DS, PS, NS> {
     hashed_mirrors: Vec<Url>,
 }
 
-impl<BS, DS, PS, NS> Fetcher<BS, DS, PS, NS> {
+use http_cache_reqwest::{Cache, CacheMode, HttpCache, HttpCacheOptions};
+use reqwest_middleware::{ClientBuilder, ClientWithMiddleware};
+use snix_castore::blobservice::BlobCacheManager;
+use std::path::PathBuf;
+impl<BS: BlobService + Clone + 'static, DS, PS, NS> Fetcher<BS, DS, PS, NS> {
     pub fn new(
         blob_service: BS,
         directory_service: DS,
         path_info_service: PS,
         nar_calculation_service: NS,
         hashed_mirrors: Vec<Url>,
+        cache_path: Option<PathBuf>,
     ) -> Self {
+        let client = reqwest::Client::builder()
+            .user_agent(crate::USER_AGENT)
+            .build()
+            .expect("Client::new()");
+        let path = if let Some(path) = cache_path {
+            path
+        } else {
+            std::env::temp_dir()
+        };
+        let builder = if let Ok(manager) = BlobCacheManager::new(blob_service.clone(), path) {
+            ClientBuilder::new(client).with(Cache(HttpCache {
+                mode: CacheMode::Default,
+                manager,
+                options: HttpCacheOptions::default(),
+            }))
+        } else {
+            ClientBuilder::new(client)
+        };
         Self {
-            http_client: reqwest::Client::builder()
-                .user_agent(crate::USER_AGENT)
-                .build()
-                .expect("Client::new()"),
+            http_client: builder.build(),
             blob_service,
             directory_service,
             path_info_service,
@@ -431,14 +451,14 @@ where
                     )?,
                 };
 
-                if let Some(exp_hash) = exp_hash {
-                    if exp_hash != actual_hash {
-                        return Err(FetcherError::HashMismatch {
-                            url,
-                            wanted: exp_hash,
-                            got: actual_hash,
-                        });
-                    }
+                if let Some(exp_hash) = exp_hash
+                    && exp_hash != actual_hash
+                {
+                    return Err(FetcherError::HashMismatch {
+                        url,
+                        wanted: exp_hash,
+                        got: actual_hash,
+                    });
                 }
 
                 // Construct and return the FileNode describing the downloaded contents.
@@ -487,14 +507,14 @@ where
                         FetcherError::Io(e.into())
                     })?;
 
-                if let Some(exp_nar_sha256) = exp_nar_sha256 {
-                    if exp_nar_sha256 != actual_nar_sha256 {
-                        return Err(FetcherError::HashMismatch {
-                            url,
-                            wanted: NixHash::Sha256(exp_nar_sha256),
-                            got: NixHash::Sha256(actual_nar_sha256),
-                        });
-                    }
+                if let Some(exp_nar_sha256) = exp_nar_sha256
+                    && exp_nar_sha256 != actual_nar_sha256
+                {
+                    return Err(FetcherError::HashMismatch {
+                        url,
+                        wanted: NixHash::Sha256(exp_nar_sha256),
+                        got: NixHash::Sha256(actual_nar_sha256),
+                    });
                 }
 
                 Ok((
