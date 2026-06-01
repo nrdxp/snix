@@ -44,7 +44,7 @@ const NIX_ENVIRONMENT_VARS: [(&str, &str); 12] = [
 /// Get a stream of a transitive input closure for a derivation.
 /// It's used for input propagation into the build and nixbase32 needle propagation
 /// for build output refscanning.
-pub(crate) fn get_all_inputs<'a, F, Fut>(
+pub fn get_all_inputs<'a, F, Fut>(
     derivation: &'a Derivation,
     known_paths: &'a KnownPaths,
     get_path_info: F,
